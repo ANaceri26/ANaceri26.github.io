@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" font-family="Geist, Inter, 'Segoe UI', Arial, sans-serif">
+<title>How the custom kernel and device tree overlay fit together</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6470"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2047f5"/></marker>
+</defs>
+<rect width="1280" height="800" fill="#f1f2f6"/>
+<!-- laptop -->
+<rect x="40" y="76" width="1200" height="346" rx="24" fill="#fff" stroke="#d3d3cc" stroke-width="2"/>
+<text x="72" y="126" font-size="27" font-weight="600" fill="#0e1116">Ubuntu laptop</text>
+<g fill="#f6f6f3" stroke="#d3d3cc" stroke-width="2">
+<rect x="72" y="152" width="310" height="104" rx="16"/><rect x="485" y="152" width="310" height="104" rx="16"/>
+<rect x="72" y="288" width="310" height="104" rx="16"/><rect x="485" y="288" width="310" height="104" rx="16"/>
+</g>
+<g fill="#e8ecff" stroke="#2047f5" stroke-width="2"><rect x="898" y="152" width="310" height="104" rx="16"/><rect x="898" y="288" width="310" height="104" rx="16"/></g>
+<g font-size="26" font-weight="600" fill="#0e1116" text-anchor="middle">
+<text x="227" y="199">Linux source</text><text x="640" y="199">Cross-compile</text><text x="1053" y="199">Custom kernel</text>
+<text x="227" y="335">Overlay source</text><text x="640" y="335">Compile overlay</text><text x="1053" y="335">Device tree overlay</text>
+</g>
+<g font-size="20" fill="#5d6470" text-anchor="middle">
+<text x="227" y="230">kernel code and config</text><text x="640" y="230">built on PC, for ARM</text><text x="1053" y="230">replaces the stock one</text>
+<text x="227" y="366">describes the sensor</text><text x="640" y="366">device tree compiler</text><text x="1053" y="366">tells Linux it is there</text>
+</g>
+<g stroke="#5d6470" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M386 204H479"/><path d="M799 204H892"/><path d="M386 340H479"/><path d="M799 340H892"/></g>
+<!-- boot files -->
+<path d="M1053 424V490" stroke="#2047f5" stroke-width="4" fill="none" marker-end="url(#b)"/>
+<text x="1030" y="466" font-size="22" font-weight="600" fill="#2047f5" text-anchor="end">boot files</text>
+<!-- pi -->
+<rect x="40" y="496" width="1200" height="228" rx="24" fill="#0e1116"/>
+<text x="72" y="546" font-size="27" font-weight="600" fill="#fff">Raspberry Pi 3</text>
+<g fill="#1b2029" stroke="#3a404b" stroke-width="2"><rect x="72" y="576" width="310" height="112" rx="16"/><rect x="485" y="576" width="310" height="112" rx="16"/><rect x="898" y="576" width="310" height="112" rx="16"/></g>
+<g font-size="26" font-weight="600" fill="#fff" text-anchor="middle"><text x="227" y="626">MPU6050</text><text x="640" y="626">Kernel driver</text><text x="1053" y="626">C++ program</text></g>
+<g font-size="20" fill="#a6adba" text-anchor="middle"><text x="227" y="658">motion sensor</text><text x="640" y="658">built into Linux</text><text x="1053" y="658">reads the motion data</text></g>
+<g stroke="#a6adba" stroke-width="3" fill="none"><path d="M386 632H477"/><path d="M799 632H890"/></g>
+<path d="M468 624l12 8l-12 8z" fill="#a6adba"/><path d="M881 624l12 8l-12 8z" fill="#a6adba"/>
+<text x="433" y="617" font-size="20" font-weight="600" fill="#fff" text-anchor="middle">I2C</text>
+</svg>
