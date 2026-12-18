@@ -416,6 +416,8 @@ img.rl-lancer{padding:0 5%;background:#29226d}
 .fc:nth-child(even){grid-template-columns:1fr 1.45fr}.fc:nth-child(even) .fm{order:2}
 .fm{position:relative;background:#0e1116;min-height:400px}
 .fm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.fm.hov{overflow:hidden}.fm.hov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%;transition:filter .4s,transform .6s var(--e)}
+.fm.hov video{object-fit:contain;object-position:50% 50%;opacity:0;transition:opacity .35s}.fm.hov.playing video{opacity:1}.fm.hov.playing img{filter:blur(18px) brightness(.45);transform:scale(1.08)}
 .fb{padding:32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .fb h3{font-weight:600;font-size:clamp(24px,2.5vw,32px);letter-spacing:-.025em;line-height:1.12;margin:10px 0}
 .fb p{color:var(--ink2);font-size:15.5px}
@@ -829,7 +831,7 @@ P.push(
   s:'A custom Linux kernel for a Raspberry Pi 3, with a device tree overlay for an MPU6050 motion sensor.',
   tools:'Linux, C, C++, Raspberry Pi, device tree, I2C',
   sec:[['Work',['Cross-compiled the kernel on an Ubuntu laptop.','Wrote the overlay so the kernel\'s own driver exposes the IMU to C++ programs over I2C.']]]},
- {id:'elevator',cat:'embedded mech',m:[{i:'img/elevator_cad.jpg',c:'The full assembly: tower, cabin, swing door, drum and two servos.'}],st:HW,t:'Voice-Controlled Elevator',
+ {id:'elevator',cat:'embedded mech',feat:1,m:[{i:'img/elevator_expo.jpg',c:'Our team at the design expo, with the elevator and our poster.'},{v:'media/elevator_accuracy.mp4',t:5,p:'media/elevator_accuracy.jpg',c:'A test run where the elevator got every spoken command right. Turn the sound on to hear them.'},{v:'media/elevator_team.mp4',p:'media/elevator_team.jpg',c:'All 3 of us taking turns giving it floor commands.'},{i:'img/elevator_cad.jpg',c:'The full assembly: tower, cabin, swing door, drum and two servos.'}],st:HW,t:'Voice-Controlled Elevator',
   s:'A 3-floor tabletop elevator that goes to the floor you say, with no computer, app or internet. Built by a team of 3.',
   tools:'C, ESP-IDF, ESP-SR, ESP32-S3, servo control, 3D printing',
   sp:[['5','spoken commands'],['80%','confidence needed to move'],['2 servos','lift and door'],['50 mm','between floors']],
@@ -847,7 +849,7 @@ P.push(
   sp:[['200,000','Lichess puzzles in SQLite'],['18','unit tests'],['10 s','restart after a crash']],
   sec:[['Bot',['Puzzle search sped up by replacing a random sort of every row with a lookup from a random row.','Each day is reserved in the database first, so there is never more than one daily post.','One-command Linux installer runs it as a systemd service.']]]}
 );
-const ORDER=['gpu','stopsign','interstellar','autosun','fert','i2c','pickup','catdog','aeb','lidar','i2clink','depot','dma','finder','fsaesim','kernel','vga','elevator','mnist','mfcc','quant','chess','sound','adder','focus','ih','cyber','server','lab','sim','cad','login','grades'];
+const ORDER=['gpu','elevator','stopsign','interstellar','autosun','fert','i2c','pickup','catdog','aeb','lidar','i2clink','depot','dma','finder','fsaesim','kernel','vga','mnist','mfcc','quant','chess','sound','adder','focus','ih','cyber','server','lab','sim','cad','login','grades'];
 const FIRST=9;
 P.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const KM={i2c:['0 failures','2,000 random transactions'],vga:['307,200 px','checked every frame'],catdog:['int8','MobileNetV2 on an ESP32-S3'],i2clink:['3.3 ↔ 5 V','FPGA to Arduino'],dma:['260,000+','contended bus beats'],finder:['80','devices tracked'],mnist:['95.29%','test accuracy'],mfcc:['90%','same-speaker accuracy'],sound:['8-byte','binary telemetry'],adder:['0–31','on a DE10-Lite'],focus:['CI/CD','pytest + Ruff'],ih:['83%','trajectory accuracy'],fert:['98.46%','less peak heading error'],gpu:['1 px / clock','drawing engine'],stopsign:['49,000×','faster than simulating'],autosun:['672,518','checks, 0 failures'],interstellar:['2 prizes','NVIDIA and Qualcomm, Hack the Nest 2026'],aeb:['0.66 m','to spare from 72 km/h'],depot:['23 cm','from the loading bay'],pickup:['0.6 mm','tag localization'],fsaesim:['0 cones hit','in 3 simulated events'],lidar:['92.1%','of the space mapped'],kernel:['Linux kernel','built for a Raspberry Pi 3'],elevator:['5 commands','offline speech'],quant:['50,000 bars/s','backtesting engine'],chess:['200,000','puzzles'],cyber:['3rd','in Ontario'],server:['24/7','self-hosted'],lab:['Nmap','Wireshark, Metasploit'],sim:['y = 0.5','matched analytically'],cad:['ASME Y14.5','GD&T drawing set'],login:['SHA-256','30 s lockout'],grades:['VBA','auto worksheets']};
@@ -997,8 +999,13 @@ $$('.job .toggle').forEach(b=>b.addEventListener('click',()=>{const j=b.closest(
 const CATN={fpga:'FPGA',embedded:'Embedded',ml:'Machine learning',mech:'Robotics / mech',soft:'Software'};
 const stC=st=>st[0]==='sim'?'sim':st[0]==='comp'?'comp':st[0]==='none'?'none':'';
 const stT=st=>(st[1]||'').trim();
-$('#feat').innerHTML=P.map((p,i)=>p.feat?`<article class="fc rv"><div class="fm"><video autoplay muted loop playsinline poster="${p.m[0].p}" data-src="${p.m[0].v}"></video></div><div class="fb"><div class="eyebrow">${p.cat.split(' ').map(x=>CATN[x]).join(' · ')}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="res">${p.sp.map(r=>`<div><b class="num">${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div><div class="tl">${toolKeys(p.tools).map(pill).join('')}</div><button class="btn" data-p="${i}">How it works</button></div></article>`:'').join('');
+/* photo first: show the photo and play the clip only on hover, from second t */
+const featMedia=p=>{const a=p.m[0],v=p.m.find(x=>x.v);return a.v?`<div class="fm"><video autoplay muted loop playsinline poster="${v.p}" data-src="${v.v}"></video></div>`:`<div class="fm hov"><img src="${a.i}" alt="${esc(a.c)}" loading="lazy"><video muted loop playsinline preload="none" data-src="${v.v}" data-t="${v.t||0}"></video></div>`};
+$('#feat').innerHTML=P.map((p,i)=>p.feat?`<article class="fc rv">${featMedia(p)}<div class="fb"><div class="eyebrow">${p.cat.split(' ').map(x=>CATN[x]).join(' · ')}</div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="res">${p.sp.map(r=>`<div><b class="num">${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div><div class="tl">${toolKeys(p.tools).map(pill).join('')}</div><button class="btn" data-p="${i}">How it works</button></div></article>`:'').join('');
 $$('#feat .btn').forEach(b=>b.addEventListener('click',()=>openProject(+b.dataset.p)));
+$$('.fm.hov').forEach(f=>{const v=f.querySelector('video');
+  f.addEventListener('mouseenter',()=>{if(reduce)return;if(!v.src)v.src=v.dataset.src;v.currentTime=+v.dataset.t;v.play().then(()=>f.classList.add('playing')).catch(()=>{})});
+  f.addEventListener('mouseleave',()=>{v.pause();f.classList.remove('playing')})});
 const grid=$('#pgrid');
 P.forEach((p,i)=>{
   const m=p.m&&p.m[0],vid=p.m&&p.m.find(x=>x.v);
@@ -1065,9 +1072,9 @@ const SK=[
 $('#sk').innerHTML=SK.map(g=>`<div class="skc rv"><h3>${g[0]}<small>${g[1].length}</small></h3><div class="tiles">${g[1].map(k=>`<div class="tile2">${logo(k)}<span>${IC[k].n}</span></div>`).join('')}</div>${g[2]?`<p class="also2">${g[2]}</p>`:''}</div>`).join('');
 
 /* ---------- hero media, reveals, counters, nav ---------- */
-$$('.mosaic video,.fm video').forEach(v=>{v.src=v.dataset.src;if(reduce){v.removeAttribute('autoplay');v.pause()}});
+$$('.mosaic video,.fm:not(.hov) video').forEach(v=>{v.src=v.dataset.src;if(reduce){v.removeAttribute('autoplay');v.pause()}});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!reduce)e.target.play().catch(()=>{})}else e.target.pause()}));
-$$('.mosaic video,.fm video').forEach(v=>vio.observe(v));
+$$('.mosaic video,.fm:not(.hov) video').forEach(v=>vio.observe(v));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 const nav=$('#nav'),prog=$('#prog'),links=$$('.nav ul a'),secs=links.map(a=>$(a.getAttribute('href')));
