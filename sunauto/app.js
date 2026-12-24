@@ -96,7 +96,7 @@ function drawBuild(dt){
   const now=performance.now();if(B.flash){if(now-B.flash.t>700)B.flash=null;else busy=true}
   parts.forEach((s,i)=>{const p=eng.meta.p[i],G0=gOf(p.k);s.m=M4.t(p.d[0]*B.ex,p.d[1]*B.ex,p.d[2]*B.ex);s.hide=s.plain=false;const want=B.sel&&B.sel!==G0?1:0;s.dim=mix(s.dim||0,want,k);if(Math.abs(s.dim-want)>.01)busy=true;
     s.hot=B.flash&&B.flash.g===G0?.6*(1-(now-B.flash.t)/700):B.hov===G0&&B.sel!==G0?.22:0});
-  eng.begin(col(dark()?'#0d1713':'#f2f5f1'));eng.drawCar(VP,eye,parts,{edge:dark()?[0,0,0,.55]:[.04,.09,.13,.42],tint:B.flash?[.1,.75,.35]:dark()?[1,.77,.24]:[.96,.66,0]});return busy;
+  eng.begin(col(dark()?'#141518':'#ffffff'));eng.drawCar(VP,eye,parts,{edge:dark()?[0,0,0,.55]:[.04,.09,.13,.42],tint:B.flash?[.1,.75,.35]:dark()?[1,.77,.24]:[.96,.66,0]});return busy;
 }
 
 /* ================= board ================= */
